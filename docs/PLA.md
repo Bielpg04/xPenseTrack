@@ -14,6 +14,7 @@ Cada lliçó segueix el mateix cicle:
 Regles:
 - No et donaré el codi complet de cop. Primer intenta-ho; si t'encalles, et dono pistes graduals (pista → esquelet → solució).
 - Cada lliçó acaba amb l'app compilant i funcionant (encara que sigui petita).
+- L'app és multilingüe des del principi: cap text visible escrit "a mà" sense traducció, i imports i dates sempre formatats amb la configuració regional de l'usuari.
 - Marca les caselles d'aquest fitxer a mesura que avancem.
 
 ---
@@ -43,10 +44,11 @@ Regles:
 
 **Fet quan:** l'app s'obre al simulador i tens el primer commit del projecte.
 
-### Lliçó 3 · El model de dades
-**Aprendràs:** per què els diners van amb `Decimal` i no `Double`, `enum` amb `CaseIterable`, `Identifiable`, `Codable`.
+### Lliçó 3 · El model de dades i el multilingüe
+**Aprendràs:** per què els diners van amb `Decimal` i no `Double`, `enum` amb `CaseIterable`, `Identifiable`, `Codable`, String Catalogs, `LocalizedStringResource` i formatar amb la configuració regional (`.formatted`).
+- [ ] Afegir anglès (base), català i castellà al projecte i crear `Localizable.xcstrings`
 - [ ] `enum Currency` (EUR, USD, GBP, …)
-- [ ] `enum Category` (menjar, transport, oci, …) amb icona SF Symbol
+- [ ] `enum Category` (menjar, transport, oci, …) amb icona SF Symbol i nom traduïble
 - [ ] `Expense`: import, moneda, categoria, data, nota, import convertit, tipus de canvi usat
 
 **Decisió de disseny a discutir:** desem el canvi del moment en què s'apunta la despesa (així els totals no canvien cada dia).

@@ -5,16 +5,16 @@ struct ContentView: View {
     
     var body: some View {
         VStack(spacing: 16) {
-            Text("xPenseTrack")
+            Text(verbatim: "xPenseTrack")
                 .font(.largeTitle)
                 .bold()
             
-            Text("Despeses: \(count)")
+            Text("Expenses: \(count)")
                 .padding()
-            Button("Afegir") {
-               count += 1
-        }
-        
+            Button("Add") {
+                count += 1
+            }
+            
         }
     }
 }
