@@ -14,8 +14,21 @@ struct ContentView: View {
             Button("Add") {
                 count += 1
             }
-            
+            ForEach(Expense.samples) { expense in
+                HStack {
+                    Image(systemName: expense.category.iconName)
+                    Text(expense.category.name)
+                    Spacer()
+                    VStack(alignment: .trailing) {
+                        Text(expense.amount, format: .currency(code: expense.currency.rawValue))
+                        Text(expense.amountInEUR, format: .currency(code: "EUR")).font(.caption)
+                            .foregroundStyle(.secondary)
+                        
+                    }
+                }
+            }
         }
+        
     }
 }
 
