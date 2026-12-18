@@ -1,7 +1,8 @@
 import SwiftUI
-
+import SwiftData
 struct ContentView: View {
-    @State private var count = 0
+    @Environment(\.modelContext) private var context
+    @Query(sort: \Expense.date, order: .reverse) private var expenses: [Expense]
     
     var body: some View {
         VStack(spacing: 16) {
@@ -9,12 +10,13 @@ struct ContentView: View {
                 .font(.largeTitle)
                 .bold()
             
-            Text("Expenses: \(count)")
+            Text("Expenses: \(expenses.count)")
                 .padding()
             Button("Add") {
-                count += 1
+                let expense = Expense(amount: Decimal(Int.random(in: 1...100)), currency: Currency.allCases.randomElement()!, category: Category.allCases.randomElement()!, exchangeRate: Decimal(Int.random(in: 1...2)))
+                context.insert(expense)
             }
-            ForEach(Expense.samples) { expense in
+            ForEach(expenses) { expense in
                 HStack {
                     Image(systemName: expense.category.iconName)
                     Text(expense.category.name)
@@ -34,5 +36,6 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+    .modelContainer(for: Expense.self, inMemory: true)
 }
 
